@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shubh Mittal | Observational Astrophysics</title>
 
-<meta name="description" content="Shubh Mittal — incoming doctoral student at the Astronomical Institute, Czech Academy of Sciences, Prague. Luminous Blue Variables in time-domain surveys, and high-resolution spectroscopy of variable stars.">
+<meta name="description" content="Shubh Mittal — PhD student at Charles University and the Astronomical Institute of the Czech Academy of Sciences. Luminous Blue Variables in time-domain surveys, and high-resolution spectroscopy of variable stars.">
 <meta name="author" content="Shubh Mittal">
 <link rel="canonical" href="https://shubh-astro.github.io/">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shubh Mittal | Observational Astrophysics">
-<meta property="og:description" content="Incoming doctoral student at the Astronomical Institute, Czech Academy of Sciences, Prague. Massive stars, transients, and high-resolution spectroscopy.">
+<meta property="og:description" content="PhD student at Charles University and the Astronomical Institute of the Czech Academy of Sciences. Massive stars, transients, and high-resolution spectroscopy.">
 <meta property="og:url" content="https://shubh-astro.github.io/">
-<meta property="og:image" content="https://shubh-astro.github.io/images2/profilepicture.jpeg">
+<meta property="og:image" content="https://shubh-astro.github.io/images/winterschool/107547.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4F1E8'/%3E%3Cpath d='M16 4l2.6 8.4L27 15l-8.4 2.6L16 26l-2.6-8.4L5 15l8.4-2.6z' fill='none' stroke='%23141414' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -69,24 +69,6 @@ a{color:inherit}
 .sky{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;
      pointer-events:none;overflow:hidden}
 .sky .deco{position:absolute;color:var(--ink);opacity:.3}
-#cursor-comet{
-  position:fixed;left:0;top:0;width:56px;height:33px;z-index:60;pointer-events:none;
-  opacity:0;transition:opacity .18s ease;will-change:transform;
-  transform-origin:78.9% 47.7%;   /* the head, so it does not swing when turning */
-}
-#cursor-comet.on{opacity:.92}
-@media (hover:none){#cursor-comet{display:none}}
-
-.comet{
-  position:fixed;top:-60px;left:-120px;width:120px;
-  animation:fly 14s linear infinite;
-}
-@keyframes fly{
-  0%{transform:translate3d(-10vw,-10vh,0) rotate(28deg);opacity:0}
-  4%{opacity:1}
-  22%{opacity:1}
-  28%,100%{transform:translate3d(115vw,88vh,0) rotate(28deg);opacity:0}
-}
 
 /* ============ header ============ */
 header{
@@ -191,7 +173,7 @@ h1 em{
 .frame{position:relative;flex:none;width:clamp(276px,34vw,387px)}
 .frame img{border:var(--bd);box-shadow:var(--shadow);filter:grayscale(1) contrast(1.12);
   /* the source is a tall 3:4 photo; hold the square frame and crop to the face */
-  width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 24%}
+  width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 55%}
 .frame .cap{
   position:absolute;left:-14px;bottom:-16px;
   font-family:var(--mono);font-size:.66rem;font-weight:700;text-transform:uppercase;
@@ -320,11 +302,10 @@ footer{
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
-  .comet{display:none}
 }
 </style>
 </head>
-<body>
+<body data-cursor-comet="off">
 
 <!-- ============ sketchy astro sprite sheet ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -411,13 +392,7 @@ footer{
   </defs>
 </svg>
 
-<div class="sky" id="sky" aria-hidden="true">
-  <svg class="comet" viewBox="0 0 120 40">
-    <path d="M118 6c-30 6-60 14-92 26" fill="none" stroke="#141414" stroke-width="2.4"
-          stroke-linecap="round" stroke-dasharray="3 9"/>
-    <circle cx="115" cy="6" r="4.6" fill="none" stroke="#141414" stroke-width="2.4"/>
-  </svg>
-</div>
+<div class="sky" id="sky" aria-hidden="true"></div>
 
 <header id="hdr">
   <div class="bar">
@@ -451,13 +426,14 @@ footer{
         <h1>Shubh<span class="l2"><em>Mittal</em></span></h1>
         <div class="spectrum" id="spectrum"></div>
         <span class="spectrum-cap">Fig. 1 — stellar absorption spectrum</span>
-        <p class="role">Incoming Doctoral Student</p>
-        <p class="role-org">Astronomical Institute, Czech Academy of Sciences</p>
+        <p class="role">PhD Student</p>
+        <p class="role-org">Charles University &amp; Astronomical Institute of the Czech Academy of Sciences</p>
         <p class="lede hero-bio">
-          I study stars through their light. In October 2026 I will move to Prague to begin my
-          doctorate with the <b>OCEANS</b> project, hunting the time-domain data from ZTF and
+          I study stars through their light. I am a PhD student at Charles University and the
+          Astronomical Institute of the Czech Academy of Sciences, working with the
+          <b>OCEANS</b> project. I hunt the time-domain data from ZTF and
           LSST for <b>Luminous Blue Variables</b>: massive, unstable stars that erupt and throw
-          off their outer layers. Before that I spent a year at IUCAA doing
+          off their outer layers. Previously, I spent a year at IUCAA doing
           <b>high-resolution spectroscopy</b> of Type&nbsp;II Cepheids,
           measuring their elemental abundances and characterising their atmospheres. I also
           enjoy building open-source tools for this work, because I think the analysis behind
@@ -484,7 +460,7 @@ footer{
       </div>
 
       <div class="frame">
-        <img src="images2/profilepicture.jpeg" alt="Shubh Mittal" width="387" height="387" fetchpriority="high">
+        <img src="images/winterschool/107547.jpg" srcset="images/winterschool/web/107547.webp 1050w" sizes="(max-width: 720px) 276px, 387px" alt="Shubh Mittal in Tenerife" width="387" height="387" fetchpriority="high">
         <span class="cap">Obs. 2026</span>
       </div>
     </div>
@@ -509,9 +485,9 @@ footer{
           <h3>Luminous Blue Variables in Large Sky Surveys</h3>
           <p>Using astronomical alert brokers and machine learning to identify LBV candidates
              in ZTF and LSST time-domain data. Doctoral work with the OCEANS collaboration,
-             beginning October 2026.</p>
+             since October 2026.</p>
         </div>
-        <span class="tag">Incoming</span>
+        <span class="tag">Current</span>
       </div>
 
       <a class="item" href="https://anupambhardwaj.weebly.com/iucaastars.html" target="_blank" rel="noopener">
@@ -601,9 +577,9 @@ footer{
     <h2 class="sec">Where I've been</h2>
     <div class="tl">
       <div class="tl-item">
-        <p class="tl-year">From October 2026</p>
-        <h3>Doctoral Student</h3>
-        <p class="tl-org">Astronomical Institute, Czech Academy of Sciences &amp; Charles University, Prague</p>
+        <p class="tl-year">October 2026 — present</p>
+        <h3>PhD Student</h3>
+        <p class="tl-org">Charles University &amp; Astronomical Institute of the Czech Academy of Sciences</p>
         <p class="note">Searching for Luminous Blue Variables in ZTF and LSST surveys, with
            the OCEANS collaboration. Advisor: Dr. Olga Maryeva.</p>
       </div>

@@ -2,8 +2,8 @@
 
 Personal academic website — [shubh-astro.github.io](https://shubh-astro.github.io/)
 
-Shubh Mittal — incoming doctoral student at the Astronomical Institute, Czech
-Academy of Sciences, Prague. Massive stars, transient astronomy, and
+Shubh Mittal — PhD student at Charles University and the Astronomical Institute of the Czech
+Academy of Sciences. Massive stars, transient astronomy, and
 high-resolution spectroscopy.
 
 ## Structure
@@ -12,7 +12,7 @@ high-resolution spectroscopy.
 | --- | --- |
 | `index.html` | Main page — about, research, publications, journey, contact |
 | `adventures.html` | Photo essays from treks and travel |
-| `images2/` | Image assets |
+| `images/` | Image assets, including winter school originals and optimized WebP display copies |
 | `CV.pdf` | CV linked from the hero (filename is case-sensitive on Pages) |
 
 Static HTML with no build step. Each page is self-contained: styles live in a
@@ -49,6 +49,9 @@ Left blank, the section falls back to a placeholder message. No API key is
 needed — `pub.orcid.org` is public and CORS-enabled. Duplicate entries (a
 published article plus its arXiv preprint) are collapsed on title.
 
+The adventures page uses horizontal photo rows with previous/next buttons, keyboard
+arrow controls, and touch scrolling. Photos do not advance automatically.
+
 ## Local preview
 
 ```bash
@@ -67,7 +70,8 @@ updates within a minute or two.
 `site.js` carries what both pages share: the sketch objects (black hole, galaxy, GRB,
 solar system) drifting down the left and right margins, and the comet that trails the
 pointer. Their four SVG symbols live in that file rather than in each page's sprite
-sheet. The comet is skipped entirely on touch devices and under
+sheet. The homepage disables the cursor comet. On the adventures page it is skipped
+on touch devices and under
 `prefers-reduced-motion`, and its animation frame loop parks itself once it catches up
 with the cursor.
 

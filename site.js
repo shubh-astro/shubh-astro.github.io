@@ -76,6 +76,7 @@
 })();
 
 (function () {
+  if (document.body.dataset.cursorComet === 'off') return;
   if (matchMedia('(hover:none)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.body.insertAdjacentHTML('beforeend',
     '<svg id="cursor-comet" viewBox="0 0 44 26" aria-hidden="true">' +

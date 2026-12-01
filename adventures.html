@@ -75,30 +75,36 @@ h1{font-family:var(--display);font-size:clamp(2.4rem,7vw,4.4rem);line-height:.95
    letter-spacing:-.025em;text-transform:uppercase;margin-bottom:18px}
 .lede{max-width:62ch;color:var(--ink-soft);font-size:1.05rem;margin-bottom:14px}
 
-.posts{display:grid;gap:clamp(34px,5vw,58px);margin-top:46px}
-.post{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
-@media (min-width:820px){
-  .post{grid-template-columns:1fr 1fr;gap:38px;align-items:center}
-  .post:nth-child(even) .shot{order:2}
+.posts{display:grid;gap:clamp(48px,7vw,80px);margin-top:46px}
+.post{min-width:0;display:grid;gap:24px}
+.gallery{min-width:0}
+.gallery-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.gallery-label{font-family:var(--mono);font-size:.875rem;color:var(--ink-soft)}
+.gallery-controls{display:flex;gap:10px}
+.gallery-controls button{
+  display:grid;place-items:center;width:46px;height:46px;border:var(--bd-thin);
+  background:var(--paper);color:var(--ink);box-shadow:var(--shadow-sm);cursor:pointer;
+  transition:transform .1s,box-shadow .1s,background .1s;
 }
-.shot{position:relative;border:var(--bd);box-shadow:var(--shadow);background:var(--paper-2)}
-.stage{position:relative;padding-bottom:64%;height:0;overflow:hidden}
-.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-       opacity:0;transition:opacity .6s ease}
-.slide.active{opacity:1}
-.dots{position:absolute;left:0;right:0;bottom:0;display:flex;gap:5px;justify-content:center;
-      padding:8px;background:var(--ink)}
-.dots i{width:8px;height:8px;border:2px solid var(--paper);display:block}
-.dots i.on{background:var(--accent-3);border-color:var(--accent-3)}
-.frame-no{position:absolute;top:-2.5px;left:-2.5px;font-family:var(--mono);font-size:.68rem;
-          font-weight:700;background:var(--ink);color:var(--paper);padding:4px 9px;z-index:2}
+.gallery-controls button:hover:not(:disabled){background:var(--accent-3);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.gallery-controls button:disabled{opacity:.35;cursor:default;box-shadow:none}
+.gallery-controls svg{width:24px;height:24px}
+.photo-row{
+  display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-padding-inline:3px;padding:3px 8px 18px 3px;
+  scrollbar-width:thin;scrollbar-color:var(--ink) var(--paper-2);
+}
+.photo-row img{
+  flex:none;height:clamp(260px,32vw,360px);width:auto;max-width:85%;object-fit:contain;
+  border:var(--bd);box-shadow:var(--shadow-sm);background:var(--paper-2);scroll-snap-align:start;
+}
 
 .post h2{font-family:var(--display);font-size:clamp(1.4rem,3vw,2rem);line-height:1.06;
          text-transform:uppercase;letter-spacing:-.015em;margin-bottom:10px}
 .meta{display:inline-block;font-family:var(--mono);font-size:.76rem;font-weight:700;
       text-transform:uppercase;border:var(--bd-thin);padding:4px 10px;background:var(--accent-3);
       transform:rotate(-1.2deg);margin-bottom:16px}
-.post p.txt{color:var(--ink-soft);font-size:1rem;max-width:56ch}
+.post p.txt{color:var(--ink-soft);font-size:1rem;max-width:76ch}
 
 .back{display:inline-flex;align-items:center;gap:10px;margin-top:44px;
   padding:12px 20px;border:var(--bd);background:var(--paper);box-shadow:var(--shadow-sm);
@@ -185,17 +191,48 @@ footer{position:relative;z-index:2;border-top:var(--bd);background:var(--ink);co
     <div class="posts">
 
       <article class="post">
-        <div class="shot">
-          <span class="frame-no">Fig. 01</span>
-          <div class="stage">
-            <img class="slide active" loading="lazy" decoding="async" src="images2/dot1.jpg" alt="The 3.6m Devasthal Optical Telescope">
-            <img class="slide" loading="lazy" decoding="async" src="images2/dot2.jpg" alt="Devasthal observatory exterior">
-            <img class="slide" loading="lazy" decoding="async" src="images2/dot3.jpg" alt="Devasthal control room">
-            <img class="slide" loading="lazy" decoding="async" src="images2/dot4.jpg" alt="Devasthal telescope detail">
-            <img class="slide" loading="lazy" decoding="async" src="images2/dot5.jpg" alt="Devasthal telescope structure">
-          </div>
-          <div class="dots" aria-hidden="true"></div>
+        <div>
+          <h2>37th IAC Winter School on Massive Stars</h2>
+          <p class="meta">Nov 2026 · Tenerife, Spain</p>
+          <p class="txt">I visited Tenerife for the 37th IAC Winter School on Massive Stars.
+             Here are a few moments from the school, our observatory visit, and exploring
+             the island, from telescope domes above the clouds to mountain trails and the coast.</p>
         </div>
+        <div class="gallery">
+          <div class="gallery-bar">
+            <span class="gallery-label">16 photographs</span>
+            <div class="gallery-controls">
+              <button type="button" class="gallery-prev" aria-label="Previous photos: IAC Winter School" aria-controls="winterschool-photos" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+              <button type="button" class="gallery-next" aria-label="Next photos: IAC Winter School" aria-controls="winterschool-photos">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="photo-row" id="winterschool-photos" role="region" aria-label="IAC Winter School photographs" tabindex="0">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107560.webp" width="1080" height="612" alt="Participants at the IAC Winter School on Massive Stars">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/106465.webp" width="960" height="1280" alt="Presenting my research at the winter school">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107562.webp" width="962" height="688" alt="Winter school participants visiting the observatory in Tenerife">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107552.webp" width="1078" height="937" alt="Group photograph outside the IAC">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107528.webp" width="1050" height="1400" alt="Telescope domes above the clouds in Tenerife">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107530.webp" width="1050" height="1400" alt="Shubh beside a telescope dome in Tenerife">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107543.webp" width="1050" height="1400" alt="Mount Teide at sunset from the observatory">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107547.webp" width="1050" height="1400" alt="Shubh exploring the mountains of Tenerife">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107541.webp" width="1050" height="1400" alt="Mountain landscape in Tenerife">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107532.webp" width="1050" height="1400" alt="Green terraces and mountains in Tenerife">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107534.webp" width="1400" height="1050" alt="Coastal town and ocean in Tenerife">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107535.webp" width="1050" height="1400" alt="Cliffs along the coast of Tenerife">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107537.webp" width="1050" height="1400" alt="Shubh beside the coast in Tenerife">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107539.webp" width="1050" height="1400" alt="Sunlight over a coastal fort in Tenerife">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/107545.webp" width="1050" height="1400" alt="Illuminated street decorations at night in Tenerife">
+            <img loading="lazy" decoding="async" src="images/winterschool/web/PXL_20261117_191650481.NIGHT.webp" width="1050" height="1400" alt="City lights in Tenerife at night">
+          </div>
+        </div>
+      </article>
+
+
+      <article class="post">
         <div>
           <h2>Visiting the DOT</h2>
           <p class="meta">Oct 2025 · Devasthal Optical Observatory, India</p>
@@ -204,40 +241,78 @@ footer{position:relative;z-index:2;border-top:var(--bd);background:var(--ink);co
              was standing right there. It gives you a new appreciation for the massive scale and the
              precision engineering required to build and operate such a facility.</p>
         </div>
+        <div class="gallery">
+          <div class="gallery-bar">
+            <span class="gallery-label">5 photographs</span>
+            <div class="gallery-controls">
+              <button type="button" class="gallery-prev" aria-label="Previous photos: Visiting the DOT" aria-controls="dot-photos" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+              <button type="button" class="gallery-next" aria-label="Next photos: Visiting the DOT" aria-controls="dot-photos">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="photo-row" id="dot-photos" role="region" aria-label="Visiting the DOT photographs" tabindex="0">
+            <img width="1200" height="709" loading="lazy" decoding="async" src="images/dot1.jpg" alt="The 3.6m Devasthal Optical Telescope">
+            <img width="1200" height="900" loading="lazy" decoding="async" src="images/dot2.jpg" alt="Devasthal observatory exterior">
+            <img width="1200" height="900" loading="lazy" decoding="async" src="images/dot3.jpg" alt="Devasthal control room">
+            <img width="755" height="1003" loading="lazy" decoding="async" src="images/dot4.jpg" alt="Devasthal telescope detail">
+            <img width="755" height="1003" loading="lazy" decoding="async" src="images/dot5.jpg" alt="Devasthal telescope structure">
+          </div>
+        </div>
       </article>
 
       <article class="post">
-        <div class="shot">
-          <span class="frame-no">Fig. 02</span>
-          <div class="stage">
-            <img class="slide active" loading="lazy" decoding="async" src="images2/convo1.jpg" alt="Convocation ceremony">
-            <img class="slide" loading="lazy" decoding="async" src="images2/iiser2.jpg" alt="IISER Thiruvananthapuram campus">
-            <img class="slide" loading="lazy" decoding="async" src="images2/iiser3.jpg" alt="With friends at IISER">
-          </div>
-          <div class="dots" aria-hidden="true"></div>
-        </div>
         <div>
           <h2>Completing my Masters</h2>
           <p class="meta">Jul 2025 · IISER Thiruvananthapuram</p>
           <p class="txt">Going back to the place where I spent the best two years of my life filled me
              with joy as well as tears. It transformed me into the person my younger self wanted to be.</p>
         </div>
+        <div class="gallery">
+          <div class="gallery-bar">
+            <span class="gallery-label">3 photographs</span>
+            <div class="gallery-controls">
+              <button type="button" class="gallery-prev" aria-label="Previous photos: Completing my Masters" aria-controls="masters-photos" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+              <button type="button" class="gallery-next" aria-label="Next photos: Completing my Masters" aria-controls="masters-photos">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="photo-row" id="masters-photos" role="region" aria-label="Completing my Masters photographs" tabindex="0">
+            <img width="998" height="1200" loading="lazy" decoding="async" src="images/convo1.jpg" alt="Convocation ceremony">
+            <img width="1600" height="1200" loading="lazy" decoding="async" src="images/iiser2.jpg" alt="IISER Thiruvananthapuram campus">
+            <img width="1200" height="900" loading="lazy" decoding="async" src="images/iiser3.jpg" alt="With friends at IISER">
+          </div>
+        </div>
       </article>
 
       <article class="post">
-        <div class="shot">
-          <span class="frame-no">Fig. 03</span>
-          <div class="stage">
-            <img class="slide active" loading="lazy" decoding="async" src="images2/place1.jpg" alt="My desk with posters">
-            <img class="slide" loading="lazy" decoding="async" src="images2/iiser4.jpg" alt="Code on screen">
-            <img class="slide" loading="lazy" decoding="async" src="images2/iiser6.jpg" alt="HPC room at IISER TVM">
-          </div>
-          <div class="dots" aria-hidden="true"></div>
-        </div>
         <div>
           <h2>Some more images from IISER TVM</h2>
           <p class="meta">08/2023-05/2025</p>
           <p class="txt">I should add more images.</p>
+        </div>
+        <div class="gallery">
+          <div class="gallery-bar">
+            <span class="gallery-label">3 photographs</span>
+            <div class="gallery-controls">
+              <button type="button" class="gallery-prev" aria-label="Previous photos: Some more images from IISER TVM" aria-controls="iiser-photos" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+              <button type="button" class="gallery-next" aria-label="Next photos: Some more images from IISER TVM" aria-controls="iiser-photos">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="photo-row" id="iiser-photos" role="region" aria-label="Some more images from IISER TVM photographs" tabindex="0">
+            <img width="1200" height="848" loading="lazy" decoding="async" src="images/place1.jpg" alt="My desk with posters">
+            <img width="755" height="1003" loading="lazy" decoding="async" src="images/iiser4.jpg" alt="Code on screen">
+            <img width="900" height="1200" loading="lazy" decoding="async" src="images/iiser6.jpg" alt="HPC room at IISER TVM">
+          </div>
         </div>
       </article>
 
@@ -259,34 +334,40 @@ footer{position:relative;z-index:2;border-top:var(--bd);background:var(--ink);co
 
 <script>
 
-/* ---------- slideshows: one timer, all stages, paused when off-screen ---------- */
-(function () {
-  const stages = [...document.querySelectorAll('.shot')].map(shot => {
-    const slides = [...shot.querySelectorAll('.slide')];
-    const dots = shot.querySelector('.dots');
-    dots.innerHTML = slides.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
-    return { slides, dots: [...dots.querySelectorAll('i')], i: 0, visible: true };
-  });
-
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      const st = stages.find(s => s.slides[0].closest('.shot') === e.target);
-      if (st) st.visible = e.isIntersecting;
-    }), { rootMargin: '120px' });
-    document.querySelectorAll('.shot').forEach(el => io.observe(el));
+/* ---------- manually scrolled photo rows ---------- */
+document.querySelectorAll('.gallery').forEach(gallery => {
+  const row = gallery.querySelector('.photo-row');
+  const prev = gallery.querySelector('.gallery-prev');
+  const next = gallery.querySelector('.gallery-next');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function updateControls() {
+    prev.disabled = row.scrollLeft <= 2;
+    next.disabled = row.scrollLeft >= row.scrollWidth - row.clientWidth - 2;
   }
-
-  setInterval(() => {
-    stages.forEach(st => {
-      if (!st.visible || st.slides.length < 2) return;
-      st.slides[st.i].classList.remove('active');
-      st.dots[st.i].classList.remove('on');
-      st.i = (st.i + 1) % st.slides.length;
-      st.slides[st.i].classList.add('active');
-      st.dots[st.i].classList.add('on');
-    });
-  }, 3200);
-})();
+  function move(direction) {
+    // Move one photograph so narrow screens never skip images.
+    const photos = [...row.querySelectorAll('img')];
+    const positions = photos.map(photo => photo.getBoundingClientRect().left -
+      row.getBoundingClientRect().left + row.scrollLeft - 3);
+    const target = direction > 0
+      ? positions.find(position => position > row.scrollLeft + 2)
+      : positions.reverse().find(position => position < row.scrollLeft - 2);
+    row.scrollTo({ left: target ?? (direction > 0 ? row.scrollWidth : 0),
+      behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  row.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  row.addEventListener('scroll', updateControls, { passive: true });
+  row.querySelectorAll('img').forEach(photo => photo.addEventListener('load', updateControls));
+  if ('ResizeObserver' in window) new ResizeObserver(updateControls).observe(row);
+  window.addEventListener('load', updateControls, { once: true });
+  updateControls();
+});
 
 /* ---------- mobile nav ---------- */
 (function () {
